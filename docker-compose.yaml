@@ -1,0 +1,26 @@
+version: "3.7"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8090:8090"
+    networks:
+      - s-networks
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:15
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: ahmadihsanullahrabbani
+      POSTGRES_PASSWORD: ikhsan77
+      POSTGRES_DB: student_app
+    networks:
+      - s-networks 
+
+networks:
+  s-networks: # nama networks
+    driver: bridge
