@@ -20,7 +20,12 @@ services:
       POSTGRES_DB: student_app
     networks:
       - s-networks 
+    volumes:
+      - postgres-s-data:/var/lib/postgresql/data
 
 networks:
   s-networks: # nama networks
     driver: bridge
+
+volumes:
+  postgres-s-data:
